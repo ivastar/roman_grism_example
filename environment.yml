@@ -1,0 +1,28 @@
+# Environment for roman_grism_example.ipynb
+#
+#   conda env create -f environment.yml      (or mamba / micromamba)
+#   conda activate roman-grism-example
+#   jupyter lab roman_grism_example.ipynb
+#
+# roman_disperser: the chip-distortion branch (in-flight optical model with the
+# per-SCA distortion, l2_pointing); switch to the upstream release once it is merged.
+# roman_gdps_optical_model: the in-flight optical model files and the WFI_CEN
+# pointing prescription, pinned to the commit the example was made with.
+name: roman-grism-example
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - numpy>=2
+  - matplotlib>=3.10
+  # from conda-forge: PyPI has no jaxlib >= 0.11 wheels for Intel Macs
+  - jax>=0.11.2,<0.12
+  - jaxlib>=0.11.2,<0.12
+  - jupyterlab
+  - ipykernel
+  - pip:
+      - roman_datamodels
+      - roman_disperser @ git+https://github.com/ivastar/roman_disperser.git@feat/chip-distortion
+      - roman-gdps-optical-model @ git+https://github.com/RomanSpaceTelescope/GDPS_optical_model.git@96ccd629ed7417dc6929f8c5077d65e2c8278fcd
